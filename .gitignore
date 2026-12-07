@@ -1,6 +1,7 @@
 # data & artefak besar
 data/*
 !data/README.md
+!data/split.csv
 *.rar
 *.zip
 outputs/models/*
