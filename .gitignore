@@ -1,0 +1,22 @@
+# data & artefak besar
+data/*
+!data/README.md
+*.rar
+*.zip
+outputs/models/*
+!outputs/models/.gitkeep
+*.h5
+*.keras
+*.joblib
+# python / notebook
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
