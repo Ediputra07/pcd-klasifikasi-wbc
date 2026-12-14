@@ -2,56 +2,75 @@
 
 Final Project Pengolahan Citra Digital (kelas A) — **Kelompok 5**
 
-| Nama | NIM |
-|---|---|
-| Muhammad Alan Al Farabi | 24-049 |
-| Muhammad Nailul Jihar | 24-032 |
-| Edi Putra | 24-011 |
+| Nama | NIM | Peran |
+|---|---|---|
+| Muhammad Alan Al Farabi | 240441100049 | CNN MobileNetV2, aplikasi demo |
+| Muhammad Nailul Jihar | 240441100032 | Laporan, tinjauan pustaka |
+| Edi Putra | 240441100011 | Pra-pemrosesan, segmentasi, fitur, SVM |
 
 ## Ringkasan
-Mengklasifikasikan lima jenis leukosit (basofil, eosinofil, limfosit, monosit,
-neutrofil) pada citra mikroskopis dengan dua pendekatan:
-1. **Klasik** — pra-pemrosesan → segmentasi inti → ekstraksi fitur bentuk,
-   tekstur, dan warna → SVM (dibandingkan dengan kNN dan Random Forest).
-2. **Deep learning** — transfer learning MobileNetV2.
+Mengklasifikasikan lima jenis leukosit (basofil, eosinofil, limfosit, monosit, neutrofil) dengan dua pendekatan:
+1. **Klasik** — normalisasi warna latar → kanal S (HSV) + median → segmentasi inti Multi-Otsu → morfologi
+   → 48 fitur (bentuk, warna inti & sitoplasma, GLCM, LBP) → **SVM** (dibandingkan dengan kNN dan Random Forest).
+2. **Deep learning** — transfer learning **MobileNetV2** (dua tahap: kepala lalu fine-tuning).
+
+Kedua pendekatan memakai pembagian data yang sama (`data/split.csv`).
+
+## Hasil utama
+**Segmentasi inti** (1.145 citra ground truth GrTh, metode Multi-Otsu): IoU **0,913**, Dice **0,953**.
+CLAHE menurunkan IoU menjadi 0,759; Canny 0,643.
+
+**Klasifikasi** (macro-F1):
+
+| Data uji | SVM (fitur citra) | MobileNetV2 |
+|---|---|---|
+| TestA (5 kelas, 4.339 citra) | **0,919** (akurasi 94,8%) | 0,894 (akurasi 92,0%) |
+| TestB (2 kelas, sumber berbeda, 2.119 citra) | 0,459 | **0,616** |
+
+**Temuan penting:** seluruh citra basofil berasal dari sesi akuisisi yang berbeda dari kelas lain.
+Basofil dapat ditebak hanya dari warna latar (recall 96,6%), dan pada TestB SVM memprediksi
+43% neutrofil dan 61% limfosit sebagai basofil. Performa basofil harus ditafsirkan dengan hati-hati.
 
 ## Dataset
 Raabin-WBC (Mousavi Kouzehkanan dkk., 2022, *Scientific Reports* 12,
-https://doi.org/10.1038/s41598-021-04426-x). Ground truth segmentasi:
-Tavakoli dkk. (2021), *Scientific Reports* (s41598-021-98599-0).
+https://doi.org/10.1038/s41598-021-04426-x). Ground truth segmentasi: Tavakoli dkk. (2021), *Scientific Reports*.
 Detail berkas dan cara menyiapkan: [`data/README.md`](data/README.md).
 
 | Split | Basophil | Eosinophil | Lymphocyte | Monocyte | Neutrophil | Total |
 |---|---|---|---|---|---|---|
-| Train | 212 | 744 | 2.427 | 561 | 6.231 | 10.175 |
+| train | 180 | 632 | 2.063 | 477 | 5.296 | 8.648 |
+| val | 32 | 112 | 364 | 84 | 935 | 1.527 |
 | TestA | 89 | 322 | 1.034 | 234 | 2.660 | 4.339 |
 | TestB | – | – | 148 | – | 1.971 | 2.119 |
 
 ## Struktur repo
 ```
-src/          kode bersama (config, split data, modul pipeline)
-notebooks/    eksperimen per tahap (lihat notebooks/README.md)
+src/          kode bersama: config, split data, pipeline (pra-proses & segmentasi), fitur
+notebooks/    00–05, dijalankan berurutan di Google Colab (lihat notebooks/README.md)
 app/          aplikasi demo Streamlit
-data/         dataset (tidak di-commit)
-outputs/      gambar & model hasil (model tidak di-commit)
+data/         README + split.csv (citra tidak di-commit)
+outputs/      figures/ (gambar untuk laporan), models/ (model tidak di-commit)
 docs/         laporan & slide
 ```
 
 ## Cara menjalankan
+**Notebook (Colab):** buka dari GitHub, *Copy to Drive*, *Run all*. Setiap notebook meng-clone repo,
+me-mount Drive kelompok, dan mengekstrak arsip yang diperlukan. Urutan: 01 → 02 → 03 → 04; 05 (GPU) bebas.
+
+**Aplikasi demo (lokal):**
 ```bash
 pip install -r requirements.txt
-# ekstrak arsip dataset ke data/ (lihat data/README.md), lalu:
-python -m src.make_split
+# unduh svm.joblib (Drive outputs/04) dan mobilenetv2.keras (Drive outputs/05) ke outputs/models/
+streamlit run app/app.py
 ```
-Di Google Colab: clone repo, mount Drive kelompok, ekstrak arsip ke `data/`,
-lalu jalankan notebook berurutan dari `00_` sampai `06_`.
 
 ## Status
-- [x] Dataset diunduh & dicek
-- [ ] Pra-pemrosesan
-- [ ] Segmentasi + evaluasi IoU/Dice
-- [ ] Ekstraksi fitur
-- [ ] Klasifikasi klasik
-- [ ] CNN MobileNetV2
-- [ ] Demo aplikasi
+- [x] Dataset diunduh & dicek, split dibuat
+- [x] Pra-pemrosesan + uji jalan pintas (notebook 01)
+- [x] Segmentasi + evaluasi IoU/Dice (notebook 02)
+- [x] Ekstraksi fitur (notebook 03)
+- [x] Klasifikasi klasik + ablasi fitur (notebook 04)
+- [x] CNN MobileNetV2 + Grad-CAM (notebook 05)
+- [x] Kode aplikasi demo
+- [ ] Uji demo di laptop presentasi
 - [ ] Laporan & slide
