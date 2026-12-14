@@ -5,7 +5,7 @@
 | `02_segmentasi.ipynb` | Otsu / Multi-Otsu / K-Means / Canny + morfologi; IoU & Dice vs GrTh | Edi |
 | `03_fitur.ipynb` | Fitur bentuk, GLCM/LBP, warna → `outputs/fitur.csv` | |
 | `04_klasifikasi_klasik.ipynb` | kNN / SVM / RF, grid search + k-fold, evaluasi TestA & TestB | |
-| `05_cnn_mobilenetv2.ipynb` | Transfer learning, split yang sama | |
+| `05_cnn_mobilenetv2.ipynb` | Transfer learning MobileNetV2, split yang sama, Grad-CAM | Alan |
 | `06_deteksi_demo.ipynb` | Lokalisasi leukosit di citra apus + IoU vs bbox JSON | |
 
 Aturan: semua notebook membaca `data/split.csv`; angka final hanya dari TestA/TestB
