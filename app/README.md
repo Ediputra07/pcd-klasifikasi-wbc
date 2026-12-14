@@ -1,4 +1,4 @@
-# Aplikasi demo (Streamlit)
+  # Aplikasi demo (Streamlit)
 
 Rencana: unggah citra sel → tampilkan tiap tahap (asli, pra-proses, mask inti,
 fitur) → prediksi kelas + probabilitas. Mode kedua: citra apus penuh →

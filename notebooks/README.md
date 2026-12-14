@@ -1,8 +1,8 @@
 | Notebook | Isi | PIC |
 |---|---|---|
 | `00_cek_data.ipynb` | Ekstrak arsip, struktur folder, jumlah per kelas, contoh citra | Edi |
-| `01_praproses.ipynb` | Ruang warna (Bab 2), peningkatan kualitas (Bab 3), filter (Bab 4) | |
-| `02_segmentasi.ipynb` | Otsu / K-Means / Canny + morfologi; IoU & Dice vs GrTh | |
+| `01_praproses.ipynb` | Normalisasi latar, ruang warna (Bab 2), CLAHE (Bab 3), filter (Bab 4), uji jalan pintas | Edi |
+| `02_segmentasi.ipynb` | Otsu / Multi-Otsu / K-Means / Canny + morfologi; IoU & Dice vs GrTh | Edi |
 | `03_fitur.ipynb` | Fitur bentuk, GLCM/LBP, warna → `outputs/fitur.csv` | |
 | `04_klasifikasi_klasik.ipynb` | kNN / SVM / RF, grid search + k-fold, evaluasi TestA & TestB | |
 | `05_cnn_mobilenetv2.ipynb` | Transfer learning, split yang sama | |
