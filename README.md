@@ -24,8 +24,12 @@ CLAHE menurunkan IoU menjadi 0,759; Canny 0,643.
 
 | Data uji | SVM (fitur citra) | MobileNetV2 |
 |---|---|---|
-| TestA (5 kelas, 4.339 citra) | **0,919** (akurasi 94,8%) | 0,894 (akurasi 92,0%) |
-| TestB (2 kelas, sumber berbeda, 2.119 citra) | 0,459 | **0,616** |
+| TestA (5 kelas, 4.339 citra) | 0,919 (akurasi 94,8%) | 0,914 (akurasi 93,7%) |
+| TestB (2 kelas, sumber berbeda, 2.119 citra) | 0,459 | **0,659** |
+
+Di TestA selisih macro-F1 tidak bermakna (bootstrap CI95% selisih SVM−CNN: −0,007 s.d. 0,017);
+di TestB CNN jauh lebih tahan (CI95%: −0,249 s.d. −0,150). Model CNN final = versi 2
+(fine-tuning 20 epoch, val_loss terbaik 0,1198 vs 0,1725 pada versi 1).
 
 **Temuan penting:** seluruh citra basofil berasal dari sesi akuisisi yang berbeda dari kelas lain.
 Basofil dapat ditebak hanya dari warna latar (recall 96,6%), dan pada TestB SVM memprediksi

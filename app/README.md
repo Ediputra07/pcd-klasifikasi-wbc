@@ -13,4 +13,4 @@ pip install -r requirements.txt
 streamlit run app/app.py
 ```
 Model dilatih di Colab (GPU), tetapi prediksi di laptop cukup dengan CPU.
-Taruh beberapa citra contoh (mis. dari TestA) di `app/contoh/` untuk demo cepat.
+Citra di app/contoh/ berasal dari subset TestA dataset Raabin-WBC (Mousavi Kouzehkanan dkk., 2022) dan hanya dipakai untuk demonstrasi.

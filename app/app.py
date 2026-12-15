@@ -40,6 +40,14 @@ def muat_cnn():
     return {"tf": tf, "model": model, "grad": grad, "kepala": kepala}
 
 
+def tampil_prob(prob):
+    """Probabilitas per kelas sebagai tabel berbatang (skala tetap 0-1)."""
+    st.dataframe(pd.DataFrame({"kelas": prob.index, "probabilitas": prob.values}),
+                 column_config={"probabilitas": st.column_config.ProgressColumn(
+                     "probabilitas", min_value=0.0, max_value=1.0, format="%.3f")},
+                 hide_index=True, width="stretch")
+
+
 def prediksi_svm(paket, fitur):
     X = pd.DataFrame([fitur])[paket["kolom"]].fillna(0)
     m = paket["model"]
@@ -127,7 +135,7 @@ with c1:
     if svm:
         ps = prediksi_svm(svm, fitur)
         st.metric("Kelas", ps.idxmax(), f"{ps.max():.1%}")
-        st.bar_chart(ps)
+        tampil_prob(ps)
     else:
         st.write("Model belum tersedia.")
 with c2:
@@ -135,7 +143,7 @@ with c2:
     if cnn:
         pc, cam = prediksi_cnn(cnn, rgb)
         st.metric("Kelas", pc.idxmax(), f"{pc.max():.1%}")
-        st.bar_chart(pc)
+        tampil_prob(pc)
         st.image(cam, caption="Grad-CAM: area yang paling memengaruhi keputusan CNN", width=320)
     else:
         st.write("Model belum tersedia.")
