@@ -95,7 +95,9 @@ Validasi = 15% Train, stratified, seed 42.
 
 ```bash
 pip install -r requirements.txt
-# taruh svm.joblib (Drive outputs/04) dan mobilenetv2.keras (Drive outputs/05_v2) di outputs/models/
+# unduh svm.joblib (folder outputs/04) dan mobilenetv2.keras (folder outputs/05_v2) dari Drive kelompok:
+# https://drive.google.com/drive/folders/1C87SIj0h0BFdIkmDkYPFzfRa_IRa7Ubb
+# lalu taruh keduanya di outputs/models/
 streamlit run app/app.py
 ```
 
@@ -115,8 +117,7 @@ docs/         laporan & slide
 
 ## Status
 
-- [x] Notebook 00–05 beserta keluarannya
+- [x] Notebook 00–05 beserta keluarannya (05 = versi 2, fine-tuning 20 epoch)
 - [x] Aplikasi demo Streamlit
-- [x] Laporan Bab 1–3
-- [ ] Laporan Bab 4–5
+- [x] Laporan Bab 1–5 (`docs/`)
 - [ ] Slide presentasi (21 Desember 2026)

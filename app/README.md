@@ -9,7 +9,7 @@ morfologi, inti + cincin) → fitur utama → prediksi **SVM** dan **MobileNetV2
 pip install -r requirements.txt
 # taruh model hasil notebook di outputs/models/:
 #   svm.joblib          (Drive: outputs/04)
-#   mobilenetv2.keras   (Drive: outputs/05)
+#   mobilenetv2.keras   (Drive: outputs/05_v2)
 streamlit run app/app.py
 ```
 Model dilatih di Colab (GPU), tetapi prediksi di laptop cukup dengan CPU.
