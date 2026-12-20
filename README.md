@@ -24,6 +24,7 @@ Repo ini membandingkan dua pendekatan untuk mengenali lima jenis leukosit (Basop
 - [Keterbatasan](#keterbatasan)
 - [Tim](#tim)
 - [Referensi](#referensi)
+- [Lisensi](#lisensi)
 
 ## Hasil utama
 
@@ -146,7 +147,7 @@ Citra contoh ada di `app/contoh/` (2 per kelas, dari TestA). Ukur waktu inferens
 ```
 ├── app/            aplikasi demo Streamlit + citra contoh
 ├── data/           split.csv + petunjuk dataset (citra tidak di-commit)
-├── docs/           laporan akhir (PDF & DOCX)
+├── docs/           laporan akhir (PDF & DOCX) dan slide presentasi (PDF)
 ├── notebooks/      00–05, eksperimen lengkap beserta keluarannya
 ├── outputs/
 │   ├── figures/    gambar untuk laporan & README
@@ -165,9 +166,9 @@ Citra contoh ada di `app/contoh/` (2 per kelas, dari TestA). Ukur waktu inferens
 
 | Nama | NIM | Kontribusi |
 |---|---|---|
-| Edi Putra | 240441100011 | Pra-pemrosesan, segmentasi, fitur, SVM |
-| Muhammad Nailul Jihar | 240441100032 | Laporan, tinjauan pustaka |
-| Muhammad Alan Al Farabi | 240441100049 | CNN MobileNetV2, aplikasi demo |
+| Edi Putra | 240441100011 | Pra-pemrosesan, segmentasi, ekstraksi fitur, SVM, MobileNetV2 versi 2 dan evaluasi, aplikasi demo dan deploy, repositori |
+| Muhammad Nailul Jihar | 240441100032 | Laporan, tinjauan pustaka, verifikasi referensi |
+| Muhammad Alan Al Farabi | 240441100049 | MobileNetV2 versi awal, Grad-CAM, uji aplikasi demo |
 
 ## Referensi
 
@@ -175,4 +176,8 @@ Citra contoh ada di `app/contoh/` (2 per kelas, dari TestA). Ukur waktu inferens
 - Sandler, M., dkk. (2018). MobileNetV2: Inverted residuals and linear bottlenecks. *CVPR*, 4510–4520. https://doi.org/10.1109/CVPR.2018.00474
 - Geirhos, R., dkk. (2020). Shortcut learning in deep neural networks. *Nature Machine Intelligence*, 2, 665–673. https://doi.org/10.1038/s42256-020-00257-z
 
-Daftar pustaka lengkap ada di laporan. Kode dibuat untuk keperluan akademik; dataset mengikuti ketentuan penyedianya.
+Daftar pustaka lengkap ada di laporan.
+
+## Lisensi
+
+Kode dirilis di bawah [MIT License](LICENSE). Dataset Raabin-WBC tidak termasuk dan mengikuti ketentuan penyedianya.
