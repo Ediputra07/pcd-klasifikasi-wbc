@@ -3,14 +3,13 @@
 Unggah citra **satu sel** → tampil tahap pengolahan (normalisasi latar, kanal S, Multi-Otsu,
 morfologi, inti + cincin) → fitur utama → prediksi **SVM** dan **MobileNetV2** + Grad-CAM.
 
-## Menjalankan (lokal, tanpa internet)
+Versi online: https://pcd-wbc-kelompok5.streamlit.app
+
+## Menjalankan di laptop
 ```bash
 # dari folder repo, venv aktif
 pip install -r requirements.txt
-# taruh model hasil notebook di outputs/models/:
-#   svm.joblib          (Drive: outputs/04)
-#   mobilenetv2.keras   (Drive: outputs/05_v2)
-streamlit run app/app.py
+streamlit run app/app.py   # model sudah ada di outputs/models/
 ```
 Model dilatih di Colab (GPU), tetapi prediksi di laptop cukup dengan CPU.
 Citra di app/contoh/ berasal dari subset TestA dataset Raabin-WBC (Mousavi Kouzehkanan dkk., 2022) dan hanya dipakai untuk demonstrasi.

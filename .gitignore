@@ -4,11 +4,12 @@ data/*
 !data/split.csv
 *.rar
 *.zip
-outputs/models/*
-!outputs/models/.gitkeep
 *.h5
 *.keras
 *.joblib
+# model final untuk demo tetap di-commit
+!outputs/models/svm.joblib
+!outputs/models/mobilenetv2.keras
 # python / notebook
 __pycache__/
 *.pyc
