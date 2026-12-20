@@ -147,7 +147,7 @@ Citra contoh ada di `app/contoh/` (2 per kelas, dari TestA). Ukur waktu inferens
 ```
 ├── app/            aplikasi demo Streamlit + citra contoh
 ├── data/           split.csv + petunjuk dataset (citra tidak di-commit)
-├── docs/           laporan akhir (PDF & DOCX) dan slide presentasi (PDF)
+├── docs/           laporan akhir (PDF) dan slide presentasi (PDF)
 ├── notebooks/      00–05, eksperimen lengkap beserta keluarannya
 ├── outputs/
 │   ├── figures/    gambar untuk laporan & README
