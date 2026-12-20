@@ -6,5 +6,5 @@ scikit-image
 scikit-learn
 opencv-python-headless==4.10.0.84
 joblib
-tensorflow
+tensorflow-cpu
 streamlit
